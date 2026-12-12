@@ -59,7 +59,7 @@ const R = 20037508.342789244;
 const tileURL = (o, c) => {
   const s = 2 * R / 2 ** c.z, x0 = -R + c.x * s, y1 = R - c.y * s;
   return AG + o.svc + '/export?bbox=' + [x0, y1 - s, x0 + s, y1].map(v => v.toFixed(2)).join(',') +
-    '&bboxSR=3857&imageSR=3857&size=512,512&dpi=192&format=png32&transparent=true&f=image' + (o.show ? '&layers=show:' + o.show : '');
+    '&bboxSR=3857&imageSR=3857&size=1024,1024&dpi=192&format=png32&transparent=true&f=image' + (o.show ? '&layers=show:' + o.show : '');
 };
 const GovTiles = L.TileLayer.extend({ getTileUrl(c) { return tileURL(this.options.ov, c); } });
 
@@ -78,7 +78,7 @@ setBase(baseKey);
 const layerOn = store.get('layers', Object.fromEntries(OV.map(o => [o.id, !!o.on])));
 const ovL = {};
 OV.forEach((o, i) => {
-  ovL[o.id] = new GovTiles('', {ov:o, opacity:o.op ?? 1, minZoom:o.min ?? 0, maxZoom:18, zIndex:100 + i, attribution:'Government of Alberta', errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});
+  ovL[o.id] = new GovTiles('', {ov:o, tileSize:512, zoomOffset:-1, opacity:o.op ?? 1, minZoom:o.min ?? 0, maxZoom:18, zIndex:100 + i, attribution:'Government of Alberta', errorTileUrl:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});
   if (layerOn[o.id]) ovL[o.id].addTo(map);
 });
 const setLayer = (id, on) => { layerOn[id] = on; store.set('layers', layerOn); on ? ovL[id].addTo(map) : map.removeLayer(ovL[id]); };
@@ -446,8 +446,8 @@ const TILE_HOSTS = ['geospatial.alberta.ca'];
 function tilesFor(b, z0, z1) {
   const out = [];
   for (let z = z0; z <= z1; z++) {
-    const p1 = map.project(b.getNorthWest(), z).divideBy(256).floor(), p2 = map.project(b.getSouthEast(), z).divideBy(256).floor();
-    for (let x2 = p1.x; x2 <= p2.x; x2++) for (let y = p1.y; y <= p2.y; y++) out.push({x:x2, y, z});
+    const g = z - 1, p1 = map.project(b.getNorthWest(), g).divideBy(256).floor(), p2 = map.project(b.getSouthEast(), g).divideBy(256).floor();
+    for (let x2 = p1.x; x2 <= p2.x; x2++) for (let y = p1.y; y <= p2.y; y++) out.push({x:x2, y, z:g, dz:z});
   }
   return out;
 }
@@ -456,7 +456,7 @@ async function saveOffline() {
   const z0 = Math.max(map.getZoom(), 8), z1 = Math.min(z0 + 4, 16);
   const ons = OV.filter(o => layerOn[o.id]);
   let jobs = []; for (let z = z1; z >= z0 && !jobs.length; z--) { const t = tilesFor(map.getBounds(), z0, z); const n = t.length * ons.length; if (n <= 2500 || z === z0) jobs = t; }
-  const urls = []; jobs.forEach(c => ons.forEach(o => { if (c.z >= (o.min || 0)) urls.push(tileURL(o, c)); }));
+  const urls = []; jobs.forEach(c => ons.forEach(o => { if (c.dz >= (o.min || 0)) urls.push(tileURL(o, c)); }));
   if (urls.length > 4000) return toast('Zoom in further first');
   const box = $('#offProg'); let done = 0, fail = 0;
   const cache = await caches.open('aa-tiles');
@@ -467,7 +467,7 @@ async function saveOffline() {
   await Promise.all([1, 2, 3, 4, 5, 6].map(work));
   toast(`Saved ${total - fail} map pieces for offline`);
   const areas = store.get('areas', []); const b = map.getBounds();
-  areas.push({t:Date.now(), b:[[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]], z:[z0, jobs.length ? jobs[jobs.length - 1].z : z0]}); store.set('areas', areas); moreSheet();
+  areas.push({t:Date.now(), b:[[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]], z:[z0, jobs.length ? jobs[jobs.length - 1].dz : z0]}); store.set('areas', areas); moreSheet();
 }
 async function moreSheet() {
   const c = map.getCenter(), ll = me ? me.ll : c;

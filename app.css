@@ -3,6 +3,7 @@
 --line:light-dark(#ddd6c8,#2c3a32);--acc:#ff5a1f;--accInk:#fff;--ok:#2f8a4e;--warn:#c98a00;--no:#c8362b;
 --sh:0 6px 24px rgb(0 0 0/.22);--safeB:env(safe-area-inset-bottom,0px);--safeT:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
 h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
