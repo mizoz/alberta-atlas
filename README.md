@@ -4,7 +4,9 @@
 
 Alberta Atlas brings scattered site profiles and government map layers into a searchable local workspace. Find a property, read its published details and restrictions, inspect nearby map features, and follow the original sources. Built for people researching hunting, wildlife, conservation and outdoor access in Alberta—and for contributors who want to make that research easier.
 
-This is an independent project in active development. The current application runs on your computer; there is no public hosted demo yet. Coverage and access verification are still being improved.
+**Use it now: [Alberta Atlas field map](https://mizoz.github.io/alberta-atlas/)**. It's free, runs in any phone browser, can be added to your home screen, and works offline once you save an area.
+
+The field map is a free alternative to paid hunting map apps. Tap anywhere to see the WMU, legal land description, Green/White zone, grazing lease, park or reserve status, legal shooting light and wind. It also has live GPS with your current WMU, waypoints, track recording, a measuring tool, and GPX/KML import and export. All land layers load live from the Government of Alberta's public map services.
 
 ![Alberta Atlas showing wildlife management units, Crown parcels and an overlapping-feature inspector](docs/images/map-inspector.png)
 *Inspect overlapping WMU and Crown features with source attributes and explicit coverage limits. Screenshot captured 2 October 2026.*

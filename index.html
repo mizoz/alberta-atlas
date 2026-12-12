@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alberta Atlas — free hunting map</title>
+<meta name="description" content="Free Alberta hunting map: WMUs, Green/White zone, grazing leases, parks, township grid, GPS, waypoints, tracks, legal shooting light and wind. Works offline.">
+<meta name="theme-color" content="#14201a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+
+<header class="top">
+  <form id="sf" role="search">
+    <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Place, WMU 316, SE-36-26-8-W5, or 51.2,-115" aria-label="Search">
+  </form>
+</header>
+<div id="strip" hidden></div>
+<div id="cross" hidden aria-hidden="true"></div>
+<div id="modebar" hidden></div>
+
+<div class="fabs">
+  <button id="bLocate" class="fab" aria-label="Show my location" title="My location"></button>
+</div>
+
+<nav class="bar" aria-label="Tools">
+  <button data-t="layers"><i></i><span>Layers</span></button>
+  <button data-t="mark"><i></i><span>Mark</span></button>
+  <button data-t="track"><i></i><span>Track</span></button>
+  <button data-t="measure"><i></i><span>Measure</span></button>
+  <button data-t="saved"><i></i><span>Saved</span></button>
+  <button data-t="more"><i></i><span>Sun &amp; more</span></button>
+</nav>
+
+<section id="sheet" hidden aria-live="polite">
+  <button id="sheetX" class="x" aria-label="Close panel">&times;</button>
+  <div id="sb"></div>
+</section>
+
+<div id="toast" role="status"></div>
+<input id="file" type="file" accept=".gpx,.kml,.geojson,.json" hidden>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/suncalc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
