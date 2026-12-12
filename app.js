@@ -61,7 +61,7 @@ const tileURL = (o, c) => {
   return AG + o.svc + '/export?bbox=' + [x0, y1 - s, x0 + s, y1].map(v => v.toFixed(2)).join(',') +
     '&bboxSR=3857&imageSR=3857&size=1024,1024&dpi=192&format=png32&transparent=true&f=image' + (o.show ? '&layers=show:' + o.show : '');
 };
-const GovTiles = L.TileLayer.extend({ getTileUrl(c) { return tileURL(this.options.ov, c); } });
+const GovTiles = L.TileLayer.extend({ getTileUrl(c) { return tileURL(this.options.ov, {x:c.x, y:c.y, z:this._getZoomForUrl()}); } });
 
 const view = store.get('view', {c:[51.2, -114.6], z:9});
 const map = L.map('map', {zoomControl:false, center:view.c, zoom:view.z, maxZoom:18, worldCopyJump:false});

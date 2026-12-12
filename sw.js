@@ -1,5 +1,5 @@
 /* Alberta Atlas service worker: app shell offline + cache-first map tiles. */
-const V = 'aa-shell-v1';
+const V = 'aa-shell-v2';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/suncalc.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('aa-shell') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
