@@ -194,7 +194,7 @@ async function weather(ll) {
     const j = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${ll.lat.toFixed(3)}&longitude=${ll.lng.toFixed(3)}&current=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation&hourly=wind_direction_10m,wind_speed_10m,temperature_2m&forecast_hours=9&timezone=${TZ}`, 7000);
     const c = j.current, from = c.wind_direction_10m, to = (from + 180) % 360;
     const hrs = j.hourly.time.slice(0, 9).filter((_, i) => i % 2 === 0).map((t, k) => { const i = k * 2;
-      return `<span>${new Date(t + ':00-07:00').toLocaleTimeString('en-CA', {hour:'numeric', timeZone:TZ})}: ${dirName(j.hourly.wind_direction_10m[i])} ${Math.round(j.hourly.wind_speed_10m[i])}</span>`; }).join(' · ');
+      return `<span>${((+t.slice(11, 13)) % 12 || 12) + (+t.slice(11, 13) < 12 ? ' a.m.' : ' p.m.')}: ${dirName(j.hourly.wind_direction_10m[i])} ${Math.round(j.hourly.wind_speed_10m[i])}</span>`; }).join(' · ');
     return `<h3>Wind &amp; weather</h3><div class="wind">
       <svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="none" stroke="currentColor" opacity=".25"/><text x="27" y="10" text-anchor="middle" font-size="8" fill="currentColor">N</text>
       <g transform="rotate(${to} 27 27)"><path d="M27 8 34 30 27 25 20 30Z" fill="#ff5a1f"/><path d="M27 25v20" stroke="#ff5a1f" stroke-width="3"/></g></svg>
